@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة السعادة | فلسفة العقل والنفس</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root{
+  --orange:#FF8324;
+  --teal:#009C9A;
+  --yellow:#FFCC00;
+  --mint:#91E3AD;
+  --lavender:#D9DEF2;
+  --cyan:#95D1DC;
+  --coral:#FF6845;
+  --butter:#FFE270;
+  --whitegreen:#E7F0EA;
+  --blue:#1A77A3;
+  --pink:#F96969;
+  --pale:#BBE3DA;
+  --red:#FA2F39;
+  --deepteal:#337F7B;
+  --periwinkle:#8891D0;
+  --blush:#EBC9C2;
+  --hotpink:#FB0043;
+  --peach:#F8A679;
+  --ink:#173D43;
+  --paper:#F7F9F4;
+  --muted:#637B7D;
+  --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Tajawal',sans-serif;
+  overflow-x:hidden;
+}
+button,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+::selection{background:var(--yellow);color:var(--ink)}
+.progress{
+  position:fixed;top:0;right:0;width:0;height:5px;
+  z-index:1000;
+  background:linear-gradient(90deg,var(--orange),var(--hotpink),var(--blue));
+}
+.navbar{
+  position:fixed;z-index:100;top:0;right:0;width:100%;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:15px 7%;
+  background:#F7F9F4E8;
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid #173d4312;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px}
+.brand-icon{
+  width:38px;height:38px;display:grid;place-items:center;
+  background:var(--orange);border-radius:12px;color:white;
+  font-family:'Amiri';font-size:25px;
+}
+.nav-links{display:flex;gap:25px}
+.nav-links button{
+  border:0;background:none;color:var(--ink);
+  font-weight:700;transition:.2s
+}
+.nav-links button:hover{color:var(--coral)}
+.menu{display:none;background:none;border:0;color:var(--ink)}
+.hero{
+  min-height:100vh;position:relative;overflow:hidden;
+  display:grid;place-items:center;text-align:center;
+  padding:150px 20px 110px;
+  background:var(--cyan);
+}
+.hero:before{
+  content:"";position:absolute;width:500px;height:500px;
+  background:var(--yellow);border-radius:50%;
+  top:-260px;right:-100px;opacity:.8;
+}
+.hero:after{
+  content:"";position:absolute;width:430px;height:430px;
+  background:var(--coral);border-radius:50%;
+  bottom:-260px;left:-80px;opacity:.8;
+}
+.hero-content{position:relative;z-index:2;max-width:850px}
+.hero-tag{
+  display:inline-flex;gap:9px;align-items:center;
+  background:#ffffffb8;padding:10px 20px;border-radius:30px;
+  font-weight:800;color:var(--deepteal);
+}
+.hero h1{
+  font-family:'Amiri';font-size:clamp(65px,12vw,140px);
+  line-height:1.15;margin:25px 0;color:var(--ink);
+}
+.hero h1 span{color:var(--hotpink)}
+.hero p{
+  font-size:20px;line-height:2;max-width:650px;
+  margin:auto;color:#315C61;
+}
+.hero-actions{
+  display:flex;justify-content:center;gap:15px;
+  margin-top:35px;flex-wrap:wrap
+}
+.btn{
+  border:0;border-radius:40px;padding:15px 25px;
+  font-weight:800;display:inline-flex;gap:10px;
+  align-items:center;justify-content:center;
+  transition:transform .25s,box-shadow .25s
+}
+.btn:hover{transform:translateY(-5px);box-shadow:0 12px 25px #173d4320}
+.btn-dark{background:var(--ink);color:white}
+.btn-orange{background:var(--orange);color:white}
+.btn-pink{background:var(--hotpink);color:white}
+.btn-outline{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+.floating{
+  position:absolute;z-index:1;border-radius:25px;
+  box-shadow:0 15px 35px #173d4315;
+  animation:float 5s ease-in-out infinite;
+}
+.float-one{
+  width:90px;height:90px;background:var(--pink);
+  top:25%;right:9%;transform:rotate(15deg)
+}
+.float-two{
+  width:65px;height:65px;background:var(--teal);
+  bottom:25%;right:18%;border-radius:50%;animation-delay:1s
+}
+.float-three{
+  width:110px;height:70px;background:var(--yellow);
+  top:28%;left:10%;transform:rotate(-15deg);animation-delay:2s
+}
+.float-four{
+  width:55px;height:55px;background:var(--lavender);
+  bottom:20%;left:18%;border-radius:50%;animation-delay:1.5s
+}
+@keyframes float{
+  0%,100%{translate:0 0}
+  50%{translate:0 -18px}
+}
+.hero-bottom{
+  position:absolute;z-index:2;bottom:25px;left:7%;right:7%;
+  display:flex;justify-content:space-between;
+  font-size:12px;font-weight:700;color:#315C61
+}
+.section{padding:110px 9%}
+.heading{text-align:center;max-width:750px;margin:0 auto 60px}
+.eyebrow{
+  color:var(--teal);font-size:13px;
+  font-weight:900;letter-spacing:1px
+}
+.heading h2{
+  font-family:'Amiri';font-size:clamp(40px,6vw,70px);
+  line-height:1.35;margin:15px 0
+}
+.heading p{font-size:17px;color:var(--muted);line-height:2}
+.intro{text-align:center}
+.intro h2{
+  font-family:'Amiri';font-size:clamp(42px,7vw,83px);
+  line-height:1.5;margin:30px 0
+}
+.intro h2 span{color:var(--hotpink)}
+.intro>p{max-width:700px;margin:auto;color:var(--muted);line-height:2;font-size:18px}
+.cards{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;max-width:1000px;margin:55px auto 0
+}
+.card{
+  padding:30px;border-radius:25px;
+  background:white;border:1px solid #173d4310;
+  box-shadow:0 10px 30px #173d4309;
+  transition:.3s
+}
+.card:hover{transform:translateY(-9px) rotate(-1deg);box-shadow:0 18px 35px #173d4318}
+.card-icon{
+  width:55px;height:55px;border-radius:17px;
+  display:grid;place-items:center;margin-bottom:15px
+}
+.card h3{font-size:25px;margin:8px 0}
+.card p{color:var(--muted);line-height:1.9}
+.card:nth-child(1) .card-icon{background:var(--cyan)}
+.card:nth-child(2) .card-icon{background:#FFD9E0}
+.card:nth-child(3) .card-icon{background:var(--butter)}
+.philosophers{background:#E7F0EA}
+.philosopher-tabs{
+  display:flex;justify-content:center;gap:12px;
+  margin-bottom:25px;flex-wrap:wrap
+}
+.tab{
+  padding:14px 25px;border-radius:30px;
+  background:white;border:2px solid transparent;
+  font-weight:800;color:var(--ink);transition:.2s
+}
+.tab.active{background:var(--ink);color:white;border-color:var(--yellow)}
+.philosopher-card{
+  display:grid;grid-template-columns:.8fr 1.2fr;
+  max-width:1000px;margin:auto;
+  background:white;border-radius:30px;overflow:hidden;
+  box-shadow:0 15px 40px #173d4310;
+  animation:appear .4s ease
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.philosopher-image{min-height:370px;position:relative;background:var(--lavender)}
+.philosopher-image img{width:100%;height:100%;object-fit:cover}
+.philosopher-info{padding:40px}
+.philosopher-info h3{font-family:'Amiri';font-size:43px;margin:10px 0}
+.philosopher-info p{color:var(--muted);line-height:2;font-size:16px}
+.philosopher-info .role{color:var(--teal);font-weight:800}
+.detail-box{
+  padding:18px;background:var(--whitegreen);
+  border-radius:16px;margin-top:20px;line-height:2
+}
+.chapters{background:#F7F0C8}
+.chapter-layout{
+  display:grid;grid-template-columns:230px 1fr;
+  gap:25px;max-width:1100px;margin:auto
+}
+.chapter-list{display:flex;flex-direction:column;gap:12px}
+.chapter-button{
+  padding:19px;border:2px solid transparent;
+  border-radius:16px;background:white;
+  display:flex;align-items:center;gap:12px;
+  text-align:right;font-weight:800;color:var(--ink);
+  transition:.25s
+}
+.chapter-button.active{
+  background:var(--ink);color:white;
+  border-color:var(--orange);transform:translateX(-5px)
+}
+.chapter-button .number{color:var(--orange)}
+.chapter-detail{
+  padding:40px;border-radius:25px;
+  background:white;box-shadow:0 15px 35px #173d4310;
+  animation:appear .4s ease
+}
+.chapter-detail h3{font-family:'Amiri';font-size:55px;margin:10px 0}
+.chapter-detail h4{font-size:22px;color:var(--coral)}
+.chapter-detail p{line-height:2;color:var(--muted)}
+.thinker{
+  padding:18px;border-right:4px solid var(--teal);
+  background:#E7F0EA;border-radius:10px;margin-top:15px
+}
+.thinker strong{color:var(--teal)}
+.chapter-question{
+  margin-top:25px;background:var(--butter);
+  border-radius:15px;padding:18px;font-weight:800;
+  display:flex;gap:12px;align-items:center
+}
+.quote{
+  background:var(--deepteal);color:white;text-align:center;
+  padding:100px 20px;position:relative;overflow:hidden
+}
+.quote h2{
+  font-family:'Amiri';font-size:clamp(38px,6vw,70px);
+  line-height:1.7;position:relative
+}
+.quote h2 span{color:var(--yellow)}
+.quote p{color:#D4EAE2;position:relative}
+.comparison-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:20px;max-width:1000px;margin:auto
+}
+.compare-card{
+  border-radius:25px;padding:35px;background:white;
+  box-shadow:0 10px 30px #173d4309
+}
+.compare-card:first-child{border-top:7px solid var(--blue)}
+.compare-card:last-child{border-top:7px solid var(--hotpink)}
+.compare-card h3{font-family:'Amiri';font-size:40px}
+.compare-card .big{font-size:22px;font-weight:900}
+.compare-card ul{padding-right:20px;line-height:2.5;color:var(--muted)}
+.shared{
+  max-width:1000px;margin:25px auto 0;
+  background:var(--cyan);padding:30px;border-radius:22px
+}
+.shared h3{font-family:'Amiri';font-size:32px;margin:8px 0}
+.shared p{line-height:2}
+.quiz-section{background:#EBC9C2}
+.quiz-card{
+  max-width:750px;margin:auto;background:white;
+  border-radius:25px;padding:35px;
+  box-shadow:0 15px 35px #173d4310
+}
+.quiz-top{display:flex;justify-content:space-between;color:var(--muted)}
+.quiz-progress{height:8px;background:#eee;border-radius:20px;margin:15px 0 25px;overflow:hidden}
+.quiz-progress div{height:100%;background:var(--teal);transition:.3s}
+.quiz-card h3{font-size:24px;line-height:1.8}
+.answers{display:grid;gap:12px;margin:25px 0}
+.answer{
+  border:2px solid #e7e7e7;background:white;
+  border-radius:14px;padding:15px;text-align:right;
+  color:var(--ink);font-weight:700;transition:.2s
+}
+.answer:hover{border-color:var(--teal);background:#E7F0EA}
+.answer.selected{border-color:var(--teal);background:#BBE3DA}
+.answer.correct{border-color:#2b9a68;background:#D5F3DF}
+.answer.wrong{border-color:var(--red);background:#FFE0E0}
+.feedback{padding:15px;background:var(--whitegreen);border-radius:12px;line-height:1.8;margin:15px 0}
+.quiz-result{text-align:center;padding:20px}
+.quiz-result h3{font-size:65px;color:var(--teal)}
+.reflection{text-align:center}
+.reflection-box{
+  max-width:800px;margin:35px auto 0;
+  padding:25px;background:white;border-radius:25px;
+  text-align:right;box-shadow:0 10px 30px #173d4309
+}
+.reflection-box label{font-weight:900;color:var(--teal)}
+textarea{
+  width:100%;min-height:170px;margin-top:15px;
+  padding:18px;border:2px solid #e7e7e7;
+  border-radius:15px;resize:vertical;outline:none;
+  color:var(--ink);background:#FAFCFA;line-height:2
+}
+textarea:focus{border-color:var(--teal)}
+.reflection-footer{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;margin-top:15px
+}
+.reflection-footer small{color:var(--muted)}
+.final{
+  text-align:center;padding:110px 20px;
+  background:var(--yellow);position:relative;overflow:hidden
+}
+.final h2{font-family:'Amiri';font-size:clamp(45px,7vw,85px);line-height:1.5}
+.final p{font-size:20px}
+.footer{
+  padding:30px 7%;background:var(--ink);
+  color:white;display:flex;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;font-size:13px
+}
+.reveal{
+  opacity:0;transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:800px){
+  .navbar{padding:14px 5%}
+  .menu{display:block}
+  .nav-links{
+    display:none;position:absolute;top:68px;right:0;
+    width:100%;padding:25px;background:var(--paper);
+    flex-direction:column;gap:20px
+  }
+  .nav-links.open{display:flex}
+  .section{padding:80px 6%}
+  .cards{grid-template-columns:1fr}
+  .philosopher-card{grid-template-columns:1fr}
+  .philosopher-image{height:250px;min-height:250px}
+  .chapter-layout{grid-template-columns:1fr}
+  .chapter-list{display:grid;grid-template-columns:1fr 1fr}
+  .comparison-grid{grid-template-columns:1fr}
+  .floating{opacity:.5}
+}
+@media(max-width:500px){
+  .hero h1{font-size:70px}
+  .hero p{font-size:17px}
+  .hero-actions{flex-direction:column}
+  .chapter-detail{padding:25px}
+  .quiz-card{padding:22px}
+  .reflection-footer{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+<div class="progress" id="progress"></div>
+
+<nav class="navbar">
+  <a class="brand" href="#home"><span class="brand-icon">س</span> رحلة السعادة</a>
+  <div class="nav-links" id="navLinks">
+    <button onclick="go('home')">البداية</button>
+    <button onclick="go('philosophers')">الفلاسفة</button>
+    <button onclick="go('chapters')">الأفكار</button>
+    <button onclick="go('comparison')">المقارنة</button>
+    <button onclick="go('quiz')">اختبر نفسك</button>
+  </div>
+  <button class="menu" onclick="toggleMenu()"><i data-lucide="menu"></i></button>
+</nav>
+
+<header class="hero" id="home">
+  <div class="floating float-one"></div>
+  <div class="floating float-two"></div>
+  <div class="floating float-three"></div>
+  <div class="floating float-four"></div>
+  <div class="hero-content reveal">
+    <div class="hero-tag"><i data-lucide="sparkles"></i> رحلة في أعماق الفلسفة</div>
+    <h1>ما هي <span>السعادة؟</span></h1>
+    <p>بين حكمة ديكارت وتهذيب ابن مسكويه، نكتشف كيف يفهم الإنسان نفسه، ويوجه رغباته، ويبحث عن حياة أكثر اتزاناً ومعنى.</p>
+    <div class="hero-actions">
+      <button class="btn btn-dark" onclick="go('introduction')">ابدأ الرحلة <i data-lucide="arrow-left"></i></button>
+      <button class="btn btn-outline" onclick="go('philosophers')">تعرف على الفيلسوفين</button>
+    </div>
+  </div>
+  <div class="hero-bottom"><span>العقل · الرغبة · الفضيلة</span><span>رحلة فلسفية تفاعلية</span></div>
+</header>
+
+<section class="intro section" id="introduction">
+  <div class="reveal">
+    <span class="eyebrow">01 — السؤال المركزي</span>
+    <h2>هل السعادة في أن نفهم<br><span>رغباتنا؟</span><br>أم في أن نتحكم فيها؟</h2>
+    <p>يبحث الإنسان عن النجاح والمتعة والراحة، لكنه يظل يتساءل: هل يكفي أن نحصل على ما نريد لنكون سعداء؟ أم أن السعادة تحتاج إلى شيء أعمق؟</p>
+  </div>
+  <div class="cards">
+    <div class="card reveal"><div class="card-icon"><i data-lucide="brain"></i></div><h3>العقل</h3><p>فهم الانفعالات وتوجيهها بالحكمة.</p></div>
+    <div class="card reveal"><div class="card-icon"><i data-lucide="heart"></i></div><h3>النفس</h3><p>تهذيب الرغبات والبحث عن الاعتدال.</p></div>
+    <div class="card reveal"><div class="card-icon"><i data-lucide="compass"></i></div><h3>السعادة</h3><p>بناء حياة ذات معنى وفضيلة.</p></div>
+  </div>
+</section>
+
+<section class="philosophers section" id="philosophers">
+  <div class="heading reveal">
+    <span class="eyebrow">02 — أصحاب الرؤية</span>
+    <h2>عقلان، حضارتان، وسؤال واحد</h2>
+    <p>اكتشف أفكار الفيلسوفين، واضغط على اسميهما للتنقل بين تجربتيهما.</p>
+  </div>
+  <div class="philosopher-tabs" id="philosopherTabs"></div>
+  <div class="philosopher-card" id="philosopherCard"></div>
+</section>
+
+<section class="chapters section" id="chapters">
+  <div class="heading reveal">
+    <span class="eyebrow">03 — محاور الرحلة</span>
+    <h2>أربع بوابات لفهم السعادة</h2>
+    <p>اختر إحدى البوابات لتكتشف كيف تناول الفيلسوفان هذا الموضوع.</p>
+  </div>
+  <div class="chapter-layout">
+    <div class="chapter-list" id="chapterList"></div>
+    <div class="chapter-detail" id="chapterDetail"></div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="reveal">
+    <i data-lucide="quote"></i>
+    <h2>ليست السعادة في أن نمتلك<br>كل ما نرغب فيه،<br>بل في أن نعرف كيف نعيش<br><span>مع ما نرغب فيه.</span></h2>
+    <p>تأمل معاصر مستلهم من المقارنة، وليس اقتباساً تاريخياً.</p>
+  </div>
+</section>
+
+<section class="section" id="comparison">
+  <div class="heading reveal">
+    <span class="eyebrow">04 — لحظة المقارنة</span>
+    <h2>أين يلتقي الفيلسوفان؟</h2>
+    <p>رؤيتان مختلفتان، لكنهما تفتحان باباً للتفكير في حياة الإنسان.</p>
+  </div>
+  <div class="comparison-grid">
+    <div class="compare-card reveal">
+      <span class="eyebrow">الفلسفة الحديثة</span>
+      <h3>ديكارت</h3>
+      <p class="big">العقل يوجّه الانفعالات</p>
+      <ul><li>الحكمة أساس توجيه الحياة.</li><li>فهم الانفعالات بدل الخضوع لها.</li><li>التمييز بين ما نستطيع التحكم فيه وما لا نستطيع.</li></ul>
+    </div>
+    <div class="compare-card reveal">
+      <span class="eyebrow">الفلسفة الأخلاقية الإسلامية</span>
+      <h3>ابن مسكويه</h3>
+      <p class="big">الفضيلة تهذّب النفس</p>
+      <ul><li>كمال النفس طريق إلى السعادة.</li><li>الاعتدال بين قوى النفس.</li><li>اكتساب الأخلاق بالممارسة والاعتياد.</li></ul>
+    </div>
+  </div>
+  <div class="shared reveal">
+    <span class="eyebrow">نقطة الالتقاء</span>
+    <h3>السعادة ليست استسلاماً للرغبات.</h3>
+    <p>يمكن أن نستخلص من المقارنة أن الإنسان يحتاج إلى الحكمة والتهذيب حتى لا تتحول رغباته وانفعالاته إلى قوة تتحكم في حياته.</p>
+  </div>
+</section>
+
+<section class="quiz-section section" id="quiz">
+  <div class="heading reveal">
+    <span class="eyebrow">05 — اختبر أفكارك</span>
+    <h2>هل اكتشفت سر الرحلة؟</h2>
+    <p>أجب عن الأسئلة واكتشف مدى فهمك للأفكار الفلسفية.</p>
+  </div>
+  <div class="quiz-card" id="quizCard"></div>
+</section>
+
+<section class="reflection section" id="reflection">
+  <div class="reveal">
+    <span class="eyebrow">06 — مساحتك الخاصة</span>
+    <div class="heading">
+      <h2>والآن، ماذا تعني لك السعادة؟</h2>
+      <p>بعد رحلتك بين أفكار ديكارت وابن مسكويه، حان الوقت لتكوين رأيك الخاص.</p>
+    </div>
+    <div class="reflection-box">
+      <label for="reflection">اكتب تأملك الفلسفي هنا...</label>
+      <textarea id="reflection" placeholder="بالنسبة إليّ، السعادة هي..."></textarea>
+      <div class="reflection-footer">
+        <small>يُحفظ تأملك على هذا الجهاز فقط.</small>
+        <button class="btn btn-orange" onclick="saveReflection()"><i data-lucide="save"></i><span id="saveText">احفظ تأملي</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="reveal">
+    <span class="eyebrow">نهاية الرحلة، بداية السؤال</span>
+    <h2>ربما لا نحتاج إلى<br>تعريف السعادة فقط.</h2>
+    <p>بل نحتاج إلى أن نتعلم كيف نعيشها.</p>
+    <button class="btn btn-dark" onclick="go('home')">أعد الرحلة من البداية <i data-lucide="refresh-cw"></i></button>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>رحلة السعادة — دراسة فلسفية تفاعلية</span>
+  <span>ديكارت × ابن مسكويه</span>
+</footer>
+
+<script>
+const philosophers=[
+{
+ name:"رينيه ديكارت",latin:"René Descartes",dates:"1596 – 1650",
+ role:"فيلسوف وعالم رياضيات فرنسي",
+ image:"https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=85",
+ intro:"فيلسوف جعل العقل نقطة انطلاق أساسية لفهم الإنسان والعالم.",
+ detail:"في كتابه «انفعالات النفس» تناول ديكارت طبيعة الانفعالات وعلاقتها بالنفس والجسد. ولا يرى أن الانفعالات شر في ذاتها؛ بل إن فهمها وحسن استعمال العقل في توجيهها يساعدان الإنسان على العيش بحكمة."
+},
+{
+ name:"ابن مسكويه",latin:"Ibn Miskawayh",dates:"حوالي 932 – 1030",
+ role:"فيلسوف ومؤرخ وأخلاقي مسلم",
+ image:"https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=900&q=85",
+ intro:"فيلسوف اهتم بتهذيب الأخلاق وبناء النفس الإنسانية.",
+ detail:"في كتابه «تهذيب الأخلاق وتطهير الأعراق»، يبحث ابن مسكويه في طبيعة النفس والفضائل وكيفية اكتساب الأخلاق. وترتبط السعادة عنده بكمال النفس وتحقيق الاعتدال بين قواها."
+}
+];
+
+const chapters=[
+{
+ title:"العقل",icon:"brain",color:"#1A77A3",
+ subtitle:"هل نفكر لنكون سعداء؟",
+ desc:"العقل ليس مجرد أداة لفهم العالم، بل هو وسيلة لفهم ذواتنا أيضاً. عندما نفهم ما نشعر به، نصبح أكثر قدرة على توجيه اختياراتنا.",
+ d:"يرى ديكارت أن الحكمة تكمن في استعمال العقل استعمالاً سليماً، وفهم الانفعالات بدلاً من الخضوع لها.",
+ m:"يربط ابن مسكويه السعادة بكمال النفس، ويجعل العقل أساساً للتمييز بين الخير والشر.",
+ q:"هل يمكن أن نكون سعداء دون أن نفهم أنفسنا؟"
+},
+{
+ title:"الرغبة",icon:"heart",color:"#FB0043",
+ subtitle:"هل كل ما نريده يجعلنا سعداء؟",
+ desc:"نرغب في النجاح والمال والتقدير والمتعة. لكن هل تتحول كل رغبة نحققها إلى سعادة دائمة؟",
+ d:"لا يدعو ديكارت إلى إلغاء الانفعالات، بل إلى فهمها وتوجيهها.",
+ m:"يشدد ابن مسكويه على ضرورة تهذيب الشهوات وردّها إلى الاعتدال.",
+ q:"هل نمتلك رغباتنا، أم تمتلكنا رغباتنا؟"
+},
+{
+ title:"الفضيلة",icon:"sparkles",color:"#FF8324",
+ subtitle:"هل السعادة اختيار أخلاقي؟",
+ desc:"قد يحقق الإنسان أهدافه كلها، لكنه يظل يشعر بالفراغ إذا فقد المعنى والغاية.",
+ d:"يضع ديكارت الحكمة في قلب الحياة الفاضلة، ويربط السعادة بالقدرة على الحكم السليم.",
+ m:"ترتبط السعادة عند ابن مسكويه بكمال النفس واكتساب الأخلاق الفاضلة بالممارسة.",
+ q:"هل يمكن أن يكون الإنسان سعيداً دون أن يكون فاضلاً؟"
+},
+{
+ title:"التوازن",icon:"scale",color:"#009C9A",
+ subtitle:"أين نجد الاعتدال؟",
+ desc:"الحياة ليست صراعاً بين العقل والرغبة، بل محاولة مستمرة لإيجاد الانسجام بينهما.",
+ d:"يؤكد ديكارت أهمية ضبط الانفعالات وتوجيهها بالحكمة.",
+ m:"يؤكد ابن مسكويه أن الاعتدال بين قوى النفس أساس بناء الفضائل.",
+ q:"هل السعادة في امتلاك كل شيء، أم في معرفة ما يكفينا؟"
+}
+];
+
+const questions=[
+{
+ q:"ما العنصر الذي يحتل مكانة مركزية في تصور ديكارت؟",
+ a:["إلغاء جميع الانفعالات","الحكمة وتوجيه الانفعالات","الابتعاد عن المجتمع"],
+ c:1,e:"لا يدعو ديكارت إلى إلغاء الانفعالات، بل إلى فهمها وتوجيهها بالحكمة."
+},
+{
+ q:"كيف ترتبط السعادة عند ابن مسكويه؟",
+ a:["بإشباع كل الرغبات","بالحظ وحده","بكمال النفس والفضيلة"],
+ c:2,e:"يربط ابن مسكويه السعادة بكمال النفس واكتساب الفضائل والاعتدال."
+},
+{
+ q:"ما الفكرة المشتركة التي يمكن استخلاصها؟",
+ a:["ضرورة إلغاء الرغبات","أهمية تهذيب النفس وتوجيهها","أن السعادة مستحيلة"],
+ c:1,e:"يمكن استخلاص أهمية الحكمة والتهذيب في التعامل مع الرغبات والانفعالات."
+}
+];
+
+let philosopherIndex=0,chapterIndex=0,quizIndex=0,score=0,answered=false;
+
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+ document.getElementById("navLinks").classList.remove("open");
+}
+function toggleMenu(){
+ document.getElementById("navLinks").classList.toggle("open");
+}
+
+function renderPhilosophers(){
+ const tabs=document.getElementById("philosopherTabs");
+ tabs.innerHTML=philosophers.map((p,i)=>`
+  <button class="tab ${i===philosopherIndex?"active":""}" onclick="selectPhilosopher(${i})">${p.name}</button>
+ `).join("");
+ const p=philosophers[philosopherIndex];
+ document.getElementById("philosopherCard").innerHTML=`
+  <div class="philosopher-image"><img src="${p.image}" alt="${p.name}"></div>
+  <div class="philosopher-info">
+   <span class="eyebrow">${p.dates}</span>
+   <h3>${p.name}</h3>
+   <p class="role">${p.role}</p>
+   <p>${p.intro}</p>
+   <div class="detail-box"><strong>الفكرة الفلسفية</strong><br>${p.detail}</div>
+  </div>`;
+}
+function selectPhilosopher(i){
+ philosopherIndex=i;renderPhilosophers();
+}
+
+function renderChapters(){
+ document.getElementById("chapterList").innerHTML=chapters.map((c,i)=>`
+  <button class="chapter-button ${i===chapterIndex?"active":""}" onclick="selectChapter(${i})">
+   <span class="number">0${i+1}</span><i data-lucide="${c.icon}"></i>${c.title}
+  </button>
+ `).join("");
+ const c=chapters[chapterIndex];
+ document.getElementById("chapterDetail").innerHTML=`
+  <span class="eyebrow">المحور 0${chapterIndex+1}</span>
+  <h3>${c.title}</h3><h4>${c.subtitle}</h4>
+  <p>${c.desc}</p>
+  <div class="thinker"><strong>ديكارت</strong><p>${c.d}</p></div>
+  <div class="thinker"><strong>ابن مسكويه</strong><p>${c.m}</p></div>
+  <div class="chapter-question"><i data-lucide="lightbulb"></i>${c.q}</div>`;
+ lucide.createIcons();
+}
+function selectChapter(i){chapterIndex=i;renderChapters()}
+
+function renderQuiz(){
+ const box=document.getElementById("quizCard");
+ if(quizIndex>=questions.length){
+  box.innerHTML=`
+   <div class="quiz-result">
+    <span class="eyebrow">انتهت الرحلة المعرفية</span>
+    <h3>${score} / ${questions.length}</h3>
+    <p>${score===3?"ممتاز! لقد استوعبت الأفكار الأساسية.":score===2?"عمل جيد! أنت قريب من فهم الأفكار.":"رحلة التعلم مستمرة. حاول مرة أخرى!"}</p>
+    <button class="btn btn-orange" onclick="restartQuiz()">أعد الاختبار <i data-lucide="refresh-cw"></i></button>
+   </div>`;
+  lucide.createIcons();return;
+ }
+ const q=questions[quizIndex];
+ box.innerHTML=`
+  <div class="quiz-top"><span>السؤال ${quizIndex+1} من ${questions.length}</span><span>${Math.round(quizIndex/questions.length*100)}%</span></div>
+  <div class="quiz-progress"><div style="width:${quizIndex/questions.length*100}%"></div></div>
+  <h3>${q.q}</h3>
+  <div class="answers">${q.a.map((a,i)=>`<button class="answer" onclick="chooseAnswer(${i},this)">${["أ","ب","ج"][i]} — ${a}</button>`).join("")}</div>
+  <div id="feedback"></div>
+  <button id="nextBtn" class="btn btn-dark" disabled onclick="nextQuestion()">السؤال التالي <i data-lucide="arrow-left"></i></button>`;
+ lucide.createIcons();
+}
+function chooseAnswer(i,button){
+ if(answered)return;
+ answered=true;
+ const q=questions[quizIndex];
+ const buttons=document.querySelectorAll(".answer");
+ buttons.forEach((b,index)=>{
+  if(index===q.c)b.classList.add("correct");
+ });
+ if(i===q.c){score++;button.classList.add("correct")}
+ else button.classList.add("wrong");
+ document.getElementById("feedback").innerHTML=
+  `<div class="feedback">${i===q.c?"إجابة صحيحة!":"ليست الإجابة الصحيحة."} ${q.e}</div>`;
+ const next=document.getElementById("nextBtn");
+ next.disabled=false;
+ next.textContent=quizIndex===questions.length-1?"عرض النتيجة":"السؤال التالي ←";
+}
+function nextQuestion(){if(!answered)return;quizIndex++;answered=false;renderQuiz()}
+function restartQuiz(){quizIndex=0;score=0;answered=false;renderQuiz()}
+
+function saveReflection(){
+ const value=document.getElementById("reflection").value.trim();
+ if(!value)return;
+ try{
+  localStorage.setItem("happiness-reflection",value);
+  document.getElementById("saveText").textContent="تم الحفظ!";
+  setTimeout(()=>document.getElementById("saveText").textContent="احفظ تأملي",2500);
+ }catch(e){
+  document.getElementById("saveText").textContent="تعذر الحفظ";
+ }
+}
+
+document.getElementById("reflection").value=localStorage.getItem("happiness-reflection")||"";
+
+window.addEventListener("scroll",()=>{
+ const max=document.documentElement.scrollHeight-innerHeight;
+ document.getElementById("progress").style.width=(max?scrollY/max*100:0)+"%";
+});
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+function observeElements(){
+ document.querySelectorAll(".reveal:not(.visible)").forEach(el=>observer.observe(el));
+}
+
+renderPhilosophers();
+renderChapters();
+renderQuiz();
+lucide.createIcons();
+observeElements();
+</script>
+</body>
+</html>
